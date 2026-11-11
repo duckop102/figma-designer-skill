@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400" role="img" aria-label="Figma Designer: Boards arranged and screens designed, checked on a screenshot before hand-off.">
+  <rect width="1280" height="400" fill="#f1ece0"/>
+  <rect x="20.5" y="20.5" width="1239" height="359" fill="none" stroke="#161616" stroke-width="1.5"/>
+  <g font-family="Consolas, Menlo, 'Courier New', monospace" font-size="15" fill="#161616" letter-spacing="1.5">
+    <text x="48" y="58">SKILL / FIGMA-DESIGNER</text>
+    <text x="1232" y="58" text-anchor="end">FOR CLAUDE CODE</text>
+  </g>
+  <line x1="48" y1="74" x2="1232" y2="74" stroke="#161616" stroke-width="1"/>
+  <text x="46" y="206" font-family="Georgia, 'Times New Roman', serif" font-size="78" font-weight="700" fill="#161616" letter-spacing="-2">Figma Designer</text>
+  <rect x="50" y="228" width="96" height="8" fill="#8b5cf6"/>
+  <text x="50" y="286" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="27" fill="#2b2b2b">Boards arranged and screens designed,</text>
+  <text x="50" y="320" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="27" fill="#2b2b2b">checked on a screenshot before hand-off.</text>
+  <text x="50" y="358" font-family="Consolas, Menlo, 'Courier New', monospace" font-size="16" fill="#6b665b" letter-spacing="1">plan  →  build  →  look  →  fix  →  report</text>
+  <rect x="742" y="102" width="490" height="250" fill="#161616"/>
+  <rect x="742" y="102" width="490" height="30" fill="#2a2a2a"/>
+  <circle cx="762" cy="117" r="5" fill="#6b665b"/>
+  <circle cx="780" cy="117" r="5" fill="#6b665b"/>
+  <circle cx="798" cy="117" r="5" fill="#6b665b"/>
+  <g font-family="Consolas, Menlo, 'Courier New', monospace" font-size="17" fill="#d9d4c7">
+    <text x="762" y="166"><tspan fill="#8b5cf6">$</tspan> arrange board --group 10 --numbered</text>
+    <text x="762" y="200"><tspan fill="#8d887b">nodes</tspan><tspan x="836">50 items found by name</tspan></text>
+    <text x="762" y="226"><tspan fill="#8d887b">layout</tspan><tspan x="836">5 rows, labels, numbers</tspan><tspan fill="#8b5cf6" dx="12">ok</tspan></text>
+    <text x="762" y="252"><tspan fill="#8d887b">bg</tspan><tspan x="836">5 rounded cards, sent back</tspan></text>
+    <text x="762" y="278"><tspan fill="#8d887b">look</tspan><tspan x="836">equal gaps, no overlap</tspan><tspan fill="#8b5cf6" dx="12">ok</tspan></text>
+    <text x="762" y="304"><tspan fill="#8d887b">undo</tspan><tspan x="836">every change Ctrl+Z safe</tspan><tspan fill="#8b5cf6" dx="12">done</tspan></text>
+    <text x="762" y="336" fill="#8d887b"># illustrative output</text>
+  </g>
+</svg>

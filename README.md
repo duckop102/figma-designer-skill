@@ -1,67 +1,139 @@
-# figma-designer
+<div align="center">
 
-![version](https://img.shields.io/badge/version-1.0.0-2563eb?style=flat-square) ![Claude Code skill](https://img.shields.io/badge/Claude_Code-skill-7c3aed?style=flat-square) ![OpenCLI](https://img.shields.io/badge/OpenCLI-%E2%89%A5_2.0-2563eb?style=flat-square) ![Figma MCP](https://img.shields.io/badge/Figma-MCP-f24e1e?style=flat-square&logo=figma&logoColor=white) ![private](https://img.shields.io/badge/use-personal-64748b?style=flat-square)
+<img src="assets/banner.svg" alt="Figma Designer: boards arranged and screens designed, checked on a screenshot before hand-off" width="100%"/>
 
-A Claude Code skill that works in Figma and FigJam and hands back a finished result: arranged boards (clusters, numbering, backgrounds, alignment), new UI designs, imported images or data. It plans the end state, builds it, checks a screenshot, and fixes what a designer would fix.
+<br/>
 
-## What it does
+![Claude Code](https://img.shields.io/badge/Claude%20Code-skill-8b5cf6?style=flat-square)
+![Version](https://img.shields.io/badge/release-v1.0.0-161616?style=flat-square)
+![Figma](https://img.shields.io/badge/Figma-%7C%20FigJam-161616?style=flat-square)
+![OpenCLI](https://img.shields.io/badge/OpenCLI-%E2%89%A5%202.0-161616?style=flat-square)
+![MCP](https://img.shields.io/badge/Figma%20MCP-fallback-161616?style=flat-square)
 
-- **Route.** Uses OpenCLI on a board already open in your browser. Falls back to the Figma MCP when it needs library components, variables, image upload, or a file OpenCLI can't reach.
-- **Taste.** For design work it calls the anti-slop design skills (`design-taste-frontend`, `ui-ux-pro-max`, `frontend-design`).
-- **Check.** Zooms to the work, screenshots it, and fixes alignment, gaps, overlaps and clipped text before it reports.
-- **Guardrails.** Your own nodes are never deleted, every change can be undone with Ctrl+Z, and writes beyond the request (comments, sharing) are confirmed first.
+**Hand back a board or a design the user accepts on first look.**
 
-## Requirements
+[Quick start](#-quick-start) · [Routes](#-two-routes) · [Workflow](#-how-it-works) · [Recipes](#-tested-recipes) · [Layout](#-repository-layout)
 
-| Component | Version | Why |
+</div>
+
+<br/>
+
+## ✨ What it does
+
+| | |
+|---|---|
+| 🗂 **Arranges boards** | Clusters, rows of N, numbering, labels in the file's own text style, rounded backgrounds sent to the back. |
+| 🎨 **Designs screens** | Auto-layout frames, components and text, guided by the anti-slop design skills for direction, type and palette. |
+| 🖼 **Brings images in** | Uploads real PNGs through the Figma MCP, named as layers, up to 60 per call. |
+| 👀 **Checks its work** | Zooms to the result, screenshots it, and fixes gaps, overlaps and clipped text before reporting. |
+| ↩️ **Stays undoable** | Never deletes your nodes. Every change can be reverted with Ctrl+Z. |
+
+<br/>
+
+## 🛣 Two routes
+
+| Route | When | Strength |
 |---|---|---|
-| Claude Code | current | loads the skill |
-| [OpenCLI](https://github.com/jackwener/OpenCLI) + Browser Bridge extension | ≥ 2.0 | edits the board open in your browser (Chrome or ego lite) |
-| Node.js | 20.18+ | OpenCLI |
-| A Figma account signed in **in that browser** | — | OpenCLI acts as you |
-| Figma MCP *(optional)* | claude.ai connector | components, variables, `upload_assets`, files not open in the browser |
-| `design-taste-frontend`, `ui-ux-pro-max`, `frontend-design` *(optional)* | any | taste for designed (not just arranged) work |
-| `curl` | any | image import together with `upload_assets` |
+| ⚡ **OpenCLI** *(first)* | The board is open in your browser | Full Plugin API through `eval`, instant, acts as you |
+| 🔌 **Figma MCP** *(fallback)* | Library components, variables, image upload, or a file not open in the browser | Official API, works on any file you can access |
 
-## Install
+<br/>
+
+## 🧭 How it works
+
+```mermaid
+flowchart TD
+    A[Request] --> B[End state in one sentence]
+    B --> C[Inventory nodes:<br/>id, name, position, size]
+    C --> D{Designed or arranged?}
+    D -->|Designed| E[Taste pass:<br/>direction, type, palette]
+    D -->|Arranged| F[Build with the<br/>smallest set of operations]
+    E --> F
+    F --> G[Zoom and screenshot]
+    G --> H{Looks right?}
+    H -->|No| F
+    H -->|Yes| I[Report: counts, names,<br/>what was not verified]
+```
+
+<br/>
+
+## 🚀 Quick start
+
+### 1. Install
 
 ```bash
 gh auth login && gh auth setup-git          # private repo
 git clone https://github.com/duckop102/figma-designer-skill.git ~/.claude/skills/figma-designer
-npm i -g @jackwener/opencli && opencli doctor   # needs: Extension connected
 ```
 
-Open your board in the browser that has the Browser Bridge extension, then restart Claude Code.
+### 2. Tools
 
-## Usage
+| Requirement | Version | Why |
+|---|---|---|
+| [OpenCLI](https://github.com/jackwener/OpenCLI) + Browser Bridge extension | ≥ 2.0 | edits the board open in your browser |
+| Node.js | 20.18+ | runs OpenCLI |
+| Figma account, signed in in that browser | — | OpenCLI acts as you |
+| Figma MCP *(optional)* | claude.ai connector | components, variables, `upload_assets` |
+| `design-taste-frontend`, `ui-ux-pro-max`, `frontend-design` *(optional)* | any | taste for designed work |
 
-- *"sắp xếp board FigJam này thành cụm 10, đánh số, nền trắng"*
-- *"thiết kế màn hình shop cho game, phong cách cozy"*
-- *"đưa 20 ảnh này vào Figma"*
+```bash
+npm i -g @jackwener/opencli && opencli doctor   # expect: Extension connected
+```
 
-The agent replies in Vietnamese and reports counts, node names added, and anything it didn't verify.
+### 3. Ask Claude
 
-## Structure
+```text
+sắp xếp board FigJam này thành cụm 10, đánh số, nền trắng
+thiết kế màn hình shop cho game, phong cách cozy
+đưa 20 ảnh này vào Figma
+```
+
+<br/>
+
+## 🧪 Tested recipes
+
+| Script | Does | Run |
+|---|---|---|
+| `scripts/cluster_layout.js` | Rows of N per cluster, label on the left, number under each item | edit `CFG`, run once |
+| `scripts/cluster_bg.js` | White rounded background behind each cluster, sent to the back | edit `CFG`, run once |
+
+```bash
+opencli browser eval "$(cat scripts/cluster_layout.js)" --session figma
+```
+
+More snippets, limits and what failed: [`references/opencli-figma.md`](references/opencli-figma.md).
+
+<br/>
+
+## 📁 Repository layout
 
 ```text
 figma-designer/
-├── SKILL.md                    # route, steps, recipes, guardrails
-├── references/opencli-figma.md # tested OpenCLI snippets and limits
-└── scripts/
-    ├── cluster_layout.js       # rows of N with labels and numbers (edit CFG, run once)
-    └── cluster_bg.js           # white rounded background behind each cluster
+├── SKILL.md                      # the skill Claude loads: routes, steps, guardrails
+├── references/
+│   └── opencli-figma.md          # tested OpenCLI snippets, limits, failures
+├── scripts/
+│   ├── cluster_layout.js         # rows, labels, numbers
+│   └── cluster_bg.js             # cluster backgrounds
+└── assets/
+    └── banner.svg
 ```
 
-Run a recipe with `opencli browser eval "$(cat scripts/cluster_layout.js)" --session figma` after you edit its `CFG` block.
+<br/>
 
-## Update
+## ⚠️ Known limits
 
-```bash
-git -C ~/.claude/skills/figma-designer pull
-```
+- OpenCLI cannot carry large files; image import goes through the Figma MCP `upload_assets`.
+- Variables and library components are untested through OpenCLI; the MCP route handles them.
+- Running `cluster_layout.js` twice adds the labels twice. Delete nodes named `label *` and `num *` first.
 
-Versions follow [SemVer](https://semver.org). See [CHANGELOG.md](CHANGELOG.md).
+<br/>
 
-## License
+## 📝 Changelog and license
 
-Personal toolkit, not licensed for reuse (all rights reserved).
+Versions follow [SemVer](https://semver.org); see [CHANGELOG.md](CHANGELOG.md). Personal toolkit, not licensed for reuse.
+
+<div align="center">
+<br/>
+<sub>Built for <a href="https://claude.com/claude-code">Claude Code</a></sub>
+</div>
