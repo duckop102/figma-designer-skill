@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.jpg" alt="Figma Designer: boards arranged and screens designed, checked on a screenshot before hand-off" width="100%"/>
+<img src="assets/banner.gif" alt="Figma Designer: a pixel-art sunset over the sea, drifting clouds and a flock of birds, one cloud in a selection box, under the title and the line: boards arranged, screens designed, checked by eye" width="100%"/>
 
 <br/>
 
@@ -116,7 +116,7 @@ figma-designer/
 │   ├── cluster_layout.js         # rows, labels, numbers
 │   └── cluster_bg.js             # cluster backgrounds
 └── assets/
-    └── banner.jpg
+    └── banner.gif
 ```
 
 <br/>
@@ -135,5 +135,5 @@ Versions follow [SemVer](https://semver.org); see [CHANGELOG.md](CHANGELOG.md). 
 
 <div align="center">
 <br/>
-<sub>Built for <a href="https://claude.com/claude-code">Claude Code</a> · Banner photo by <a href="https://unsplash.com/@loganvoss">Logan Voss</a> on <a href="https://unsplash.com/photos/colorful-clouds-at-sunset-with-pink-and-purple-hues-ScGNUlCfcD4">Unsplash</a></sub>
+<sub>Built for <a href="https://claude.com/claude-code">Claude Code</a> · Banner: original generated pixel art; text in <a href="https://fonts.google.com/specimen/Workbench">Workbench</a> (OFL)</sub>
 </div>
