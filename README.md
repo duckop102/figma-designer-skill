@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.gif" alt="Figma Designer: a pixel-art sunset over the sea, drifting clouds and a flock of birds, one cloud in a selection box, under the title and the line: boards arranged, screens designed, checked by eye" width="100%"/>
+<img src="assets/banner.gif" alt="Figma Designer: a pixel-art sunset over the sea with turning sun rays, drifting clouds, a sailboat and birds, while a Figma selection box and cursor hop from a cloud to the sun to the boat, under the title and the line: boards arranged, screens designed, checked by eye" width="100%"/>
 
 <br/>
 
@@ -135,5 +135,5 @@ Versions follow [SemVer](https://semver.org); see [CHANGELOG.md](CHANGELOG.md). 
 
 <div align="center">
 <br/>
-<sub>Built for <a href="https://claude.com/claude-code">Claude Code</a> · Banner: original generated pixel art; text in <a href="https://fonts.google.com/specimen/Workbench">Workbench</a> (OFL)</sub>
+<sub>Built for <a href="https://claude.com/claude-code">Claude Code</a> · Banner: original generated pixel art; text in <a href="https://fonts.google.com/specimen/Workbench">Workbench</a> and <a href="https://fonts.google.com/specimen/Jersey+10">Jersey 10</a> (OFL)</sub>
 </div>
